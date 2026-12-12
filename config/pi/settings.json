@@ -14,19 +14,19 @@
     "reserveTokens": 50000,
     "modelOverrides": {
       "magpie/claude/claude-fable-5-2": {
-        "reserveTokens": 550000
+        "reserveTokens": 500000
       },
       "magpie/claude/claude-opus-5-5": {
-        "reserveTokens": 550000
+        "reserveTokens": 500000
       },
       "magpie/claude/claude-sonnet-5-5": {
-        "reserveTokens": 550000
+        "reserveTokens": 500000
       },
       "magpie/claude/claude-haiku-5-5": {
-        "reserveTokens": 550000
+        "reserveTokens": 500000
       },
       "magpie/deepseek/deepseek-flash": {
-        "reserveTokens": 550000
+        "reserveTokens": 500000
       }
     }
   },
