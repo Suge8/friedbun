@@ -1,50 +1,46 @@
 {
-  "defaultModel": "claude/claude-fable-5-2",
-  "defaultProvider": "magpie",
-  "defaultThinkingLevel": "medium",
-  "quietStartup": true,
-  "defaultProjectTrust": "always",
-  "enabledModels": [
-    "magpie/**"
-  ],
-  "httpProxy": "http://127.0.0.1:7890",
-  "httpIdleTimeoutMs": 900000,
-  "shellCommandPrefix": "if [ -f ~/.config/friedbun/env.zsh ]; then . ~/.config/friedbun/env.zsh || exit; fi",
-  "compaction": {
-    "reserveTokens": 50000,
-    "modelOverrides": {
-      "magpie/claude/claude-fable-5-2": {
-        "reserveTokens": 500000
-      },
-      "magpie/claude/claude-opus-5-5": {
-        "reserveTokens": 500000
-      },
-      "magpie/claude/claude-sonnet-5-5": {
-        "reserveTokens": 500000
-      },
-      "magpie/claude/claude-haiku-5-5": {
-        "reserveTokens": 500000
-      },
-      "magpie/deepseek/deepseek-flash": {
-        "reserveTokens": 500000
-      }
-    }
-  },
-  "terminal": {
-    "showTerminalProgress": true
-  },
-  "treeFilterMode": "no-tools",
-  "defaultTools": [
-    "+codemode"
-  ],
-  "codemode": {
-    "mode": "on"
-  },
-  "hideThinkingBlock": false,
-  "notices": {
-    "cacheMisses": true,
-    "cacheWarming": true,
-    "compactionCosts": true,
-    "reasoningDrops": true
-  }
+	"defaultModel": "claude/claude-opus-5-6",
+	"defaultProvider": "magpie",
+	"defaultThinkingLevel": "medium",
+	"quietStartup": true,
+	"defaultProjectTrust": "always",
+	"enabledModels": ["magpie/**"],
+	"httpProxy": "http://127.0.0.1:7890",
+	"httpIdleTimeoutMs": 900000,
+	"shellCommandPrefix": "if [ -f ~/.config/friedbun/env.zsh ]; then . ~/.config/friedbun/env.zsh || exit; fi",
+	"compaction": {
+		"reserveTokens": 50000,
+		"modelOverrides": {
+			"magpie/claude/claude-fable-5-2": {
+				"reserveTokens": 500000
+			},
+			"magpie/claude/claude-opus-5-6": {
+				"reserveTokens": 350000
+			},
+			"magpie/claude/claude-sonnet-5-6": {
+				"reserveTokens": 350000
+			},
+			"magpie/claude/claude-haiku-5-5": {
+				"reserveTokens": 350000
+			},
+			"magpie/deepseek/deepseek-flash": {
+				"reserveTokens": 500000
+			}
+		}
+	},
+	"terminal": {
+		"showTerminalProgress": true
+	},
+	"treeFilterMode": "no-tools",
+	"defaultTools": ["+codemode"],
+	"codemode": {
+		"mode": "on"
+	},
+	"hideThinkingBlock": false,
+	"notices": {
+		"cacheMisses": true,
+		"cacheWarming": true,
+		"compactionCosts": true,
+		"reasoningDrops": true
+	}
 }
