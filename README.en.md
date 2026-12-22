@@ -32,7 +32,7 @@ Ghostty, Herdr panes and a Starship prompt, with Pi and FireCode running in the 
 
 ### One agent runs a team
 
-With [FireCode](https://github.com/Suge8/firecode), one agent hands work to sub-agents running in parallel. Important changes get reviewed by several models at once; anything they fail goes back to the agent and is reviewed again until it passes.
+With [FireCode](https://github.com/Suge8/firecode), one agent hands work to sub-agents running in parallel. Before an important change is merged, a sub-agent that took no part in writing it reviews it: it proves each problem with a failing test, then checks the fix.
 
 <p align="center"><img alt="FireCode sending work to three sub-agents" src="https://raw.githubusercontent.com/Suge8/firecode/main/design/promo/hero.gif" width="100%"></p>
 

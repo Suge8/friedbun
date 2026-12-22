@@ -32,7 +32,7 @@ Ghostty、Herdr 分屏和 Starship 提示符，Pi 和 FireCode 跑在同一个�
 
 ### 一个 agent 带一队子代理
 
-用 [FireCode](https://github.com/Suge8/firecode)，一个 agent 把活派给几个并行的子代理。重要的改动由几个不同模型同时审查，没通过的退回给 agent 修，修完再审，直到通过。
+用 [FireCode](https://github.com/Suge8/firecode)，一个 agent 把活派给几个并行的子代理。重要的改动合并前，由一个没参与实现的子代理来审：它用会失败的测试证明问题，修完再由它复查。
 
 <p align="center"><img alt="FireCode 把任务派给三个子代理" src="https://raw.githubusercontent.com/Suge8/firecode/main/design/promo/hero.zh.gif" width="100%"></p>
 
