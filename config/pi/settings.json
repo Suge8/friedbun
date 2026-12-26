@@ -3,6 +3,7 @@
 	"defaultProvider": "magpie",
 	"defaultThinkingLevel": "medium",
 	"quietStartup": true,
+	"selfUpdateCommand": ["sh", "-c", "exec ~/.pi/update.sh"],
 	"defaultProjectTrust": "always",
 	"enabledModels": ["magpie/**"],
 	"httpProxy": "http://127.0.0.1:7890",
