@@ -84,7 +84,8 @@ def probe_duration(path: Path):
 
 
 def synth(text: str, out: Path, voice: str | None, model: str, fmt: str, speed: float) -> float:
-    body = {"text": text, "format": fmt, "prosody": {"speed": speed}}
+    # 接口的语速参数免费模型不收（传了报 400），变速统一在本地做，换哪个模型都一样
+    body = {"text": text, "format": fmt}
     if voice:
         body["reference_id"] = voice
     audio = call("/v1/tts", {"model": model}, body)
@@ -93,7 +94,7 @@ def synth(text: str, out: Path, voice: str | None, model: str, fmt: str, speed: 
     tmp = out.with_suffix(".raw" + out.suffix)
     trimmed = out.with_suffix(".trim" + out.suffix)
     out.replace(tmp)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tmp), "-af", TRIM, str(trimmed)], check=True)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tmp), "-af", f"{TRIM},atempo={speed}", str(trimmed)], check=True)
     level(trimmed, out)
     tmp.unlink()
     trimmed.unlink()
