@@ -10,6 +10,7 @@
  *   对不上的（非 magpie 供应商、中断的请求）用 pi 记录的用量。同步顺序先 pi 后 magpie，两个方向都能合并。
  * - requests.ts 是请求结束时刻（magpie 的 t 是开始时刻，所以加上 ms）。
  * - 不读 claude-accounts 下订阅桥自己的记录。
+ * - CuePad 的资料库只读挂成 cuepad：哪句是用户说的、哪句是 Cue 替他发的，只有它分得清，pi 会话里都是用户消息。
  */
 import { Database } from "bun:sqlite";
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync } from "node:fs";
@@ -19,6 +20,7 @@ import { basename, dirname, join } from "node:path";
 const SCHEMA_VERSION = 2;
 const CHUNK = 32 * 1024 * 1024;
 const QUERIES = join(import.meta.dir, "queries");
+const CUEPAD = join(homedir(), "Library/Application Support/CuePad/Library/cuepad.db");
 const SCHEMA = `
 CREATE TABLE sessions( -- 每个 jsonl 一行：主会话与 subagents/ 下的子会话
  id INTEGER PRIMARY KEY, file TEXT UNIQUE,
@@ -442,6 +444,7 @@ if (cmd === "list") {
   if (cmd === "sync" || cmd === "rebuild") console.error(`同步 ${r.files} 个会话文件、${r.rows} 行 magpie，用时 ${((performance.now() - started) / 1000).toFixed(1)}s`);
  }
  if (cmd === "q" || cmd === "sql") {
+  if (existsSync(CUEPAD)) db.exec(`ATTACH '${CUEPAD}' AS cuepad`);
   db.exec("PRAGMA query_only=ON");
   print(db.query(sql).all(bind(cmd === "q" ? sql : "")) as Obj[]);
  }
