@@ -50,7 +50,7 @@ ab_() { agent-browser "$@" 9>&-; }
 shared() {
   local bin profile="$BBU_HOME/profile" seed
   bin="${CLOAKBROWSER_BINARY_PATH:-$(ls -d "${CLOAKBROWSER_CACHE_DIR:-$HOME/.cloakbrowser}"/chromium-*/{Chromium.app/Contents/MacOS/Chromium,chrome} 2>/dev/null | sort -V | tail -n 1)}"
-  [ -x "$bin" ] || die "CloakBrowser not found; run: npm install -g cloakbrowser && cloakbrowser install"
+  [ -x "$bin" ] || die "CloakBrowser not found; run: npm install -g cloakbrowser && cloakbrowser login && cloakbrowser install"
   # 不给种子时 CloakBrowser 每次启动随机换一台设备；同一份 cookie 配不同设备是反爬信号。种子与 profile 同生同删。
   seed="$profile/bbu-fingerprint-seed"
   [ -s "$seed" ] || { (umask 077; mkdir -p "$profile"); echo $(( (RANDOM << 15 | RANDOM) % 90000 + 10000 )) > "$seed"; }
