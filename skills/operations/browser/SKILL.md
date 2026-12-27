@@ -67,12 +67,12 @@ bbu --mine <账户> execute "const pw = await files.read('$d/pw', 'utf8'); …"
 rm -r "$d"
 ```
 
-用户名 `--fields username`，验证码 `--otp`。标题含中文用 `op item get`，`op read` 只认 ASCII。服务账号只读，缺号请用户放进 Agent 保险库。每步写成可重跑（先判断页面停在哪一步）；`fill` 后读回输入框值的长度，对上才提交，连错会锁号的站点核对不过就停下告诉用户。
+用户名 `--fields username`，验证码 `--otp`。标题含中文用 `op item get`，`op read` 只认 ASCII。服务账号只读，缺号请用户放进 Agent 保险库。每步写成可重跑（先判断页面停在哪一步）；填完读回输入框值的长度，对上才提交，连错会锁号的站点核对不过就停下告诉用户。
 
 **隐身浏览器**出现登录入口时：
 
 1. `bbu import <域名>...` 后 `bbu --stealth reload`：从用户默认浏览器复制 cookie，默认读上次用的账户，别的加 `--account <账户>`；只支持 macOS 上的 Chromium 系，默认浏览器不是时加 `--from chrome|helium|edge|brave|vivaldi|chromium`。首次读某浏览器时 macOS 弹钥匙串授权，命令等到用户点「始终允许」。
-2. 仍未登录，或用户说导入后日常浏览器掉线（站点轮换续期凭证，复制出的会话互相作废）：请用户在 agent 窗口单独登录一次（见下节）。agent 专用账号密码同样从 Agent 保险库取，存进变量传给 `fill`。
+2. 仍未登录，或用户说导入后日常浏览器掉线（站点轮换续期凭证，复制出的会话互相作废）：请用户在 agent 窗口单独登录一次（见下节）。agent 专用账号密码同样从 Agent 保险库取，存进变量传给 `type`。
 
 开发中的项目（测试浏览器）：账号密码用 `auth save` 存凭据库，新检出未登录时 `bbu auth login <名>`；手机验证码这类请用户登一次。
 
