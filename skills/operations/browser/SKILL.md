@@ -71,7 +71,7 @@ rm -r "$d"
 
 **隐身浏览器**出现登录入口时：
 
-1. 小红书、抖音登的是用户的小号，不 import，直接走第 2 步请他扫码。其他站 `bbu import <域名>...` 后 `bbu --stealth reload`：从用户默认浏览器复制 cookie，默认读上次用的账户，别的加 `--account <账户>`；只支持 macOS 上的 Chromium 系，默认浏览器不是时加 `--from chrome|helium|edge|brave|vivaldi|chromium`。首次读某浏览器时 macOS 弹钥匙串授权，命令等到用户点「始终允许」。
+1. 小红书、抖音登的是用户发内容的号，被封就没了：不 import（两边同时登会互相顶掉），走第 2 步请他扫码；只读，一次任务每站最多打开 10 个页面、间隔 10 秒以上，不够用就停下问他；出现警告或验证码立刻停手告诉他。其他站 `bbu import <域名>...` 后 `bbu --stealth reload`：从用户默认浏览器复制 cookie，默认读上次用的账户，别的加 `--account <账户>`；只支持 macOS 上的 Chromium 系，默认浏览器不是时加 `--from chrome|helium|edge|brave|vivaldi|chromium`。首次读某浏览器时 macOS 弹钥匙串授权，命令等到用户点「始终允许」。
 2. 仍未登录，或用户说导入后日常浏览器掉线（站点轮换续期凭证，复制出的会话互相作废）：请用户在 agent 窗口单独登录一次（见下节）。agent 专用账号密码同样从 Agent 保险库取，存进变量传给 `type`。
 
 开发中的项目（测试浏览器）：账号密码用 `auth save` 存凭据库，新检出未登录时 `bbu auth login <名>`；手机验证码这类请用户登一次。
