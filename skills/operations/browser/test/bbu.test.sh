@@ -3,6 +3,9 @@
 # 升级 agent-browser 或 CloakBrowser 后跑一遍：bash test/bbu.test.sh
 set -uo pipefail
 
+# CloakBrowser 免费许可同时只许一个实例，第二个以退出码 76 退出。
+if agent-browser session list | grep -q bbu-stealth; then echo "共享浏览器开着，没人用时先关：agent-browser --session bbu-stealth close" >&2; exit 2; fi
+
 BBU="$(cd "$(dirname "$0")/.." && pwd)/bin/bbu"
 T=$(mktemp -d)
 export BBU_HOME="$T/home" AGENT_BROWSER_NAMESPACE="bbu-test-$$"
