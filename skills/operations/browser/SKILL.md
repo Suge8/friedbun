@@ -16,11 +16,11 @@ allowed-tools: Bash(bbu:*), Bash(agent-browser:*), Bash(browse:*)
 | 隐身浏览器：`bbu --stealth <cmd>` | 要高防检测、又不该占用用户浏览器的自动化：批量抓取、长时间远程跑、agent 专用账号 | agent-browser，全机共用一个 CloakBrowser |
 | 测试浏览器：`bbu <cmd>`（默认） | 开发调试：自己的项目、localhost、要看 console、errors、network | agent-browser，每个检出一个 Chrome for Testing |
 
-测试与隐身浏览器的命令、参数、输出是 agent-browser 的，先读 `agent-browser skills get core`，示例里的 `agent-browser` 换成 `bbu [--stealth] [--as <名字>]`。会话、登录态、浏览器与连接由 bbu 代管，文档里的 `--session`、`AGENT_BROWSER_SESSION`、`session id`、`--restore`、`--profile`、`--cdp`、`--auto-connect` 都不用。你的浏览器的命令是 browse 的，官方用法 `browse execute --help`。
+测试与隐身浏览器的命令、参数、输出是 agent-browser 的，先读 `agent-browser skills get core`，示例里的 `agent-browser` 换成 `bbu [--stealth] [--as <名字>]`，动作前的 `snapshot -i` 加 `--delta`，否则第一次 `--observe` 仍返回整页。会话、登录态、浏览器与连接由 bbu 代管，文档里的 `--session`、`AGENT_BROWSER_SESSION`、`session id`、`--restore`、`--profile`、`--cdp`、`--auto-connect` 都不用。你的浏览器的命令是 browse 的，官方用法 `browse execute --help`。
 
 - 你的浏览器：页面开在用户浏览器里 agent 自己的后台标签组，不碰他的标签、不抢前台。账户先 `bbu --mine` 列出（括号里是本机 `~/.config/bbu.json` 写的用途），按用户原话选，拿不准就问。console 默认不收。
 - 隐身浏览器：所有 agent 共用一份 agent 专用 profile，每个检出一个窗口，登录实时共享。引擎屏蔽 console/异常事件，`console`/`errors` 恒空，也不能 `--headed`。
-- 测试浏览器：登录态按检出自动保存；命令后那行 `[agent-browser] … restore/save …` 不是错误。
+- 测试浏览器：登录态按检出自动保存。
 - `--as <名字>`（字母、数字、`_`）在同一检出里再开一个会话：测试浏览器下是另一个浏览器和登录态，隐身浏览器下是另一个窗口、同一份登录，你的浏览器下是同账户另一组标签。同一检出里有别的 agent 在用浏览器时带上自己的名字，否则两边操作同一个页面。
 
 ## 你的浏览器
