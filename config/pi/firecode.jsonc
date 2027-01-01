@@ -6,7 +6,7 @@
 	// 可选：header（启动横幅）/ statusbar（输入框边框状态）/ tools（工具行渲染）
 	// / stats（/tokens 统计）/ claudeSub（Claude 订阅适配：归因与令牌换发 401 自愈）
 	// / claudeFiles（发给 Claude 的图片走 Files API，每张只上传一次，不再每轮随历史重传）
-	// / openaiNative（下方 openai 请求层）/ review（/fire-review）/ master（/fire-master）
+	// / openaiNative（下方 openai 请求层）/ review（/fire-review）/ master（/fire-master）/ goal（/goal）
 
 	// 快捷键：加速档默认 ctrl+shift+s，要换就写 "keys": { "fast": "..." }（启动时绑定，改完需重启 pi）。
 	// 改会话名用宿主的 app.session.rename 键位（默认 ctrl+r，在 keybindings.json 改），输入框里直接按。
@@ -20,7 +20,7 @@
 	},
 
 	// 后台小模型：lineModel 写进展行（子代理与主会话）和会话名，compactionModel 写全部压缩摘要（主会话与子代理）与闲置压缩；窗口放不下的候选自动跳过，整条链失败时回到 pi 默认压缩。
-	// idleCompaction：闲置超过 1 小时缓存后，下一次请求从预先算好的摘要开始，不再整段重写 15 万以上的上下文。删掉整节三项都关。
+	// idleCompaction：闲置超过 1 小时缓存后，下一次请求从预先算好的摘要开始，不再整段重写 15 万以上的上下文。sessionNames：自动起会话名，默认开。删掉整节四项都关。
 	"background": {
 		"lineModel": ["claude-haiku-5-5/low"],
 		"compactionModel": ["claude-haiku-5-5/high"],
